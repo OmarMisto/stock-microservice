@@ -1,4 +1,4 @@
-package com.example.stock.model.dto;
+package com.example.stock.dto;
 
 import lombok.*;
 

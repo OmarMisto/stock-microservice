@@ -1,12 +1,9 @@
 package com.example.stock.service;
 
-import com.example.stock.model.dto.*;
-
-import java.util.ArrayList;
+import com.example.stock.dto.StockDto;
 
 public interface IStockService {
     public StockDto createStockService(long storeId);
-    public ArrayList<GetStockProductDto> getStockProducts(long storeId);
-    public StockProductDto addStockProductService(AddStockProductDto addStockProductDto);
-    public void removeStockProduct(long storeId,long productId);
+    Boolean checkStockExistsService(long stockId);
+
 }

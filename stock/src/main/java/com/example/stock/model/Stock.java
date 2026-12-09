@@ -5,6 +5,8 @@ import lombok.*;
 import org.hibernate.annotations.BatchSize;
 
 import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor
@@ -18,8 +20,4 @@ public class Stock {
     private long stockId;
     @Column( unique = true,nullable = false)
     private long storeId;
-    @OneToMany(mappedBy = "stock",cascade = CascadeType.ALL)
-    @BatchSize(size = 50)
-    private ArrayList<StockProduct> stockProducts;
-
 }

@@ -1,7 +1,5 @@
 package com.example.stock.controller;
 
-import com.example.stock.model.dto.AddStockProductDto;
-import com.example.stock.model.dto.UpdateStockProductDto;
 import com.example.stock.service.IStockService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -25,18 +23,9 @@ public class StockController {
     public ResponseEntity<?>getStockProductsController(@PathVariable(name = "storeId")long storeId){
         return ResponseEntity.ok("");
     }
-
-    @PostMapping("/add/product")
-    public ResponseEntity<?>addStockProductController(@RequestBody AddStockProductDto addStockProductDto){
-        return ResponseEntity.status(HttpStatus.CREATED).body(iStockService.addStockProductService(addStockProductDto));
+    @GetMapping("check/{stockId}")
+    public ResponseEntity<Boolean> checkStockExistsController(@PathVariable("stockId") long stockId){
+        return ResponseEntity.ok().body(iStockService.checkStockExistsService(stockId));
     }
-
-    @DeleteMapping("/remove/product/{stockProductId}")
-    public ResponseEntity<?>removeStockProductController(@PathVariable long productId){
-        return ResponseEntity.ok("");
-    }
-    @PatchMapping("/update/product")
-    public ResponseEntity<?> updateStockProductController(@RequestBody UpdateStockProductDto updateStockProductDto){
-        return ResponseEntity.ok("");
-    }
+    
 }
